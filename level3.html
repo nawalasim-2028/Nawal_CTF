@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery Level 3 - Hash Fracture CTF room.">
+  <title>Level 3: Hash Fracture | DeadLock Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-level3-8">
+</head>
+<body class="level-page" data-level="level3">
+  <!-- Level 3: Hash Fracture - Cipher's cryptography challenge -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Level navigation">
+      <a class="brand" href="index.html" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <div class="nav-menu level-nav-menu">
+        <a href="index.html">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#terminalPanel">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="coin-pill">
+          <i data-lucide="flag"></i>
+          <span><strong id="levelSolvedCount">0</strong>/5 flags</span>
+        </div>
+        <button class="avatar-button" type="button">
+          <span class="avatar">L3</span>
+          <i data-lucide="shield"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="level-shell">
+    <section class="level-brief glass-panel">
+      <div class="level-brief-copy">
+        <p class="section-kicker">LEVEL 03 / HASH FRACTURE</p>
+        <h1>Cipher Breaks the Vault</h1>
+        <p>
+          The SOC has recovered leaked credential databases. Cipher, the cryptography specialist, must analyze weak hashing algorithms and recover the operational secrets before they compromise the entire system.
+        </p>
+        <p>
+          Harvest the hash seeds, identify weak salts, and break the cryptographic chain to unlock the next escape sequence.
+        </p>
+        <div class="level-actions">
+          <button class="primary-cta terminal-open" type="button">
+            <i data-lucide="terminal-square"></i>
+            Open Terminal
+          </button>
+          <span class="live-indicator"><span></span>cracking engine online</span>
+        </div>
+      </div>
+
+      <div class="level-brief-card">
+        <span class="brief-icon"><i data-lucide="key-round"></i></span>
+        <strong>Objective</strong>
+        <p>Analyze leaked credentials, identify weak hashing implementations, and crack the operational secret protecting the next level.</p>
+      </div>
+    </section>
+
+    <section class="level-workspace" id="tasks">
+      <div class="task-stack">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FLAG CHECKLIST</p>
+            <h2>Complete 5 Hash Tasks</h2>
+          </div>
+          <div class="completion-chip">Analyze crypto failures and recover secrets</div>
+        </div>
+
+        <article class="task-card" data-flag="DM{hash_seed_exposed}">
+          <div class="task-head">
+            <span class="task-number">01</span>
+            <div>
+              <h3>Harvest the Hash Seed</h3>
+              <p>Extract the seed value used to initialize the weak hash function.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Check the config: <code>cat /etc/hash.conf</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{weak_salt_cracked}">
+          <div class="task-head">
+            <span class="task-number">02</span>
+            <div>
+              <h3>Crack the Weak Salt</h3>
+              <p>Identify and exploit the weak salt implementation in the hash function.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Analyze the salt: <code>hashcat /var/db/weak_hash</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{credential_fragment}">
+          <div class="task-head">
+            <span class="task-number">03</span>
+            <div>
+              <h3>Recover the Fragment</h3>
+              <p>Extract a credential fragment from the compromised database.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Search the dump: <code>grep -i credential /var/log/breach.log</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{broken_hash_compare}">
+          <div class="task-head">
+            <span class="task-number">04</span>
+            <div>
+              <h3>Bypass the Hash Compare</h3>
+              <p>Exploit the timing vulnerability in the hash comparison function.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Test timing: <code>time verify_hash 0</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{hash_fracture_mastered}">
+          <div class="task-head">
+            <span class="task-number">05</span>
+            <div>
+              <h3>Break the Cipher Chain</h3>
+              <p>Final decryption of the master credential protecting the next escape room.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Decrypt: <code>decrypt_master $(cat /tmp/master_hash)</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="level-terminal-panel" id="terminalPanel">
+        <div class="level-terminal-header">
+          <div>
+            <p class="section-kicker">CIPHER@DEADLOCK-VM</p>
+            <h2>Crypto Terminal</h2>
+          </div>
+          <button class="terminal-close" type="button" aria-label="Close terminal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="terminal-help">
+          Try <code>help</code>, <code>cat /etc/hash.conf</code>, <code>hashcat /var/db/weak_hash</code>, <code>grep -i credential /var/log/breach.log</code>, <code>time verify_hash 0</code>
+        </div>
+
+        <div class="ctf-terminal" aria-live="polite">
+          <div class="ctf-terminal-output" id="ctfTerminalOutput">
+            <p><span>system</span> DeadLock VM connected.</p>
+            <p><span>system</span> Type <code>help</code> to view available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">cipher@deadlock:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type command">
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-level3-8"></script>
+</body>
+</html>

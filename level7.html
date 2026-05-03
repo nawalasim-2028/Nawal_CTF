@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery Level 7 - Cipher Bloom CTF room.">
+  <title>Level 7: Cipher Bloom | DeadLock Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-level7-8">
+</head>
+<body class="level-page" data-level="level7">
+  <!-- Level 7: Cipher Bloom - Ghost's advanced cryptanalysis challenge -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Level navigation">
+      <a class="brand" href="index.html" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <div class="nav-menu level-nav-menu">
+        <a href="index.html">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#terminalPanel">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="coin-pill">
+          <i data-lucide="flag"></i>
+          <span><strong id="levelSolvedCount">0</strong>/6 flags</span>
+        </div>
+        <button class="avatar-button" type="button">
+          <span class="avatar">L7</span>
+          <i data-lucide="shield"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="level-shell">
+    <section class="level-brief glass-panel">
+      <div class="level-brief-copy">
+        <p class="section-kicker">LEVEL 07 / CIPHER BLOOM</p>
+        <h1>Ghost Breaks the Bloom</h1>
+        <p>
+          Ghost, the advanced cryptanalyst, faces a custom encryption algorithm protected by multiple cipher rounds. Without brute force, Ghost must exploit frequency patterns, reduce round complexity, and break the cipher chain to access the secured communications.
+        </p>
+        <p>
+          Analyze the cipher structure, identify weaknesses, and decrypt the final authentication token.
+        </p>
+        <div class="level-actions">
+          <button class="primary-cta terminal-open" type="button">
+            <i data-lucide="terminal-square"></i>
+            Open Terminal
+          </button>
+          <span class="live-indicator"><span></span>cipher lab online</span>
+        </div>
+      </div>
+
+      <div class="level-brief-card">
+        <span class="brief-icon"><i data-lucide="lock"></i></span>
+        <strong>Objective</strong>
+        <p>Break a custom cipher without brute force by exploiting structural weaknesses and cryptanalytic attacks.</p>
+      </div>
+    </section>
+
+    <section class="level-workspace" id="tasks">
+      <div class="task-stack">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FLAG CHECKLIST</p>
+            <h2>Complete 6 Cipher Tasks</h2>
+          </div>
+          <div class="completion-chip">Exploit cipher weaknesses</div>
+        </div>
+
+        <article class="task-card" data-flag="DM{cipher_seed_found}">
+          <div class="task-head">
+            <span class="task-number">01</span>
+            <div>
+              <h3>Find the Cipher Seed</h3>
+              <p>Recover the initialization seed used to setup the cipher.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Extract: <code>cipher_analyze /var/lib/cipher.seed</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{chain_blocked}">
+          <div class="task-head">
+            <span class="task-number">02</span>
+            <div>
+              <h3>Break the Block Chain</h3>
+              <p>Disrupt the cipher block chaining mechanism.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Break: <code>cbc_attack --padding-oracle</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{frequency_bias}">
+          <div class="task-head">
+            <span class="task-number">03</span>
+            <div>
+              <h3>Bias the Frequency</h3>
+              <p>Use frequency analysis to break the substitution cipher.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Analyze: <code>freq_analysis --language english</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{rounds_reduced}">
+          <div class="task-head">
+            <span class="task-number">04</span>
+            <div>
+              <h3>Reduce the Rounds</h3>
+              <p>Exploit the reduced-round cipher variant for faster breaking.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Reduce: <code>differential_attack --rounds 4</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{cipher_bloom_broken}">
+          <div class="task-head">
+            <span class="task-number">05</span>
+            <div>
+              <h3>Bloom the Cipher</h3>
+              <p>Complete cryptanalysis of the custom cipher.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Complete: <code>final_attack --all-methods</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{final_decrypt}">
+          <div class="task-head">
+            <span class="task-number">06</span>
+            <div>
+              <h3>Final Decryption</h3>
+              <p>Decrypt the master authentication token.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Decrypt: <code>decrypt_master --recovered-key</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="level-terminal-panel" id="terminalPanel">
+        <div class="level-terminal-header">
+          <div>
+            <p class="section-kicker">GHOST@DEADLOCK-VM</p>
+            <h2>Crypto Terminal</h2>
+          </div>
+          <button class="terminal-close" type="button" aria-label="Close terminal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="terminal-help">
+          Try <code>help</code>, <code>cipher_analyze</code>, <code>cbc_attack</code>, <code>freq_analysis</code>, <code>final_attack</code>
+        </div>
+
+        <div class="ctf-terminal" aria-live="polite">
+          <div class="ctf-terminal-output" id="ctfTerminalOutput">
+            <p><span>system</span> DeadLock VM connected.</p>
+            <p><span>system</span> Type <code>help</code> to view available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">ghost@deadlock:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type command">
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-level7-8"></script>
+</body>
+</html>

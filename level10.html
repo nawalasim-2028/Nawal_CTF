@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery Level 10 - Root Wake CTF room.">
+  <title>Level 10: Root Wake | DeadLock Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-level10-8">
+</head>
+<body class="level-page" data-level="level10">
+  <!-- Level 10: Root Wake - Janus's privilege escalation challenge -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Level navigation">
+      <a class="brand" href="index.html" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <div class="nav-menu level-nav-menu">
+        <a href="index.html">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#terminalPanel">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="coin-pill">
+          <i data-lucide="flag"></i>
+          <span><strong id="levelSolvedCount">0</strong>/7 flags</span>
+        </div>
+        <button class="avatar-button" type="button">
+          <span class="avatar">L10</span>
+          <i data-lucide="shield"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="level-shell">
+    <section class="level-brief glass-panel">
+      <div class="level-brief-copy">
+        <p class="section-kicker">LEVEL 10 / ROOT WAKE</p>
+        <h1>Janus Claims Root</h1>
+        <p>
+          Janus, the privilege escalation specialist, has mapped the shadow network. Through cron job manipulation, environment variable leakage, and sudo permission abuse, Janus chains multiple escalations to awaken root access and achieve complete system dominance.
+        </p>
+        <p>
+          Connect the privilege chains and obtain root access to the entire infrastructure.
+        </p>
+        <div class="level-actions">
+          <button class="primary-cta terminal-open" type="button">
+            <i data-lucide="terminal-square"></i>
+            Open Terminal
+          </button>
+          <span class="live-indicator"><span></span>privilege escalation engine live</span>
+        </div>
+      </div>
+
+      <div class="level-brief-card">
+        <span class="brief-icon"><i data-lucide="terminal"></i></span>
+        <strong>Objective</strong>
+        <p>Chain privilege escalations through cron, environment, and sudo misconfigurations to achieve root access.</p>
+      </div>
+    </section>
+
+    <section class="level-workspace" id="tasks">
+      <div class="task-stack">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FLAG CHECKLIST</p>
+            <h2>Complete 7 Privilege Tasks</h2>
+          </div>
+          <div class="completion-chip">Chain escalations to root</div>
+        </div>
+
+        <article class="task-card" data-flag="DM{cron_shadow}">
+          <div class="task-head">
+            <span class="task-number">01</span>
+            <div>
+              <h3>Shadow the Cron</h3>
+              <p>Discover cron jobs with privilege escalation potential.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Find: <code>cron_discover /var/spool/cron</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{env_leak}">
+          <div class="task-head">
+            <span class="task-number">02</span>
+            <div>
+              <h3>Capture the Leak</h3>
+              <p>Extract leaked environment variables containing secrets.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Capture: <code>env_leak --root-process</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{sudo_chain}">
+          <div class="task-head">
+            <span class="task-number">03</span>
+            <div>
+              <h3>Chain the Sudo</h3>
+              <p>Exploit sudo misconfigurations for privilege escalation.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Chain: <code>sudo_abuse --no-password</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{root_path}">
+          <div class="task-head">
+            <span class="task-number">04</span>
+            <div>
+              <h3>Cross the Root Path</h3>
+              <p>Traverse through root-owned files and directories.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Traverse: <code>root_traverse /root</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{root_wake}">
+          <div class="task-head">
+            <span class="task-number">05</span>
+            <div>
+              <h3>Wake the Root</h3>
+              <p>Trigger root-level service to gain shell access.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Trigger: <code>root_service --enable</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{host_owned}">
+          <div class="task-head">
+            <span class="task-number">06</span>
+            <div>
+              <h3>Own the Host</h3>
+              <p>Establish persistent root shell on the system.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Own: <code>root_shell --persistent</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{persistence_set}">
+          <div class="task-head">
+            <span class="task-number">07</span>
+            <div>
+              <h3>Persist Access</h3>
+              <p>Set up backdoor for future root access.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Persist: <code>backdoor_install --hidden</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="level-terminal-panel" id="terminalPanel">
+        <div class="level-terminal-header">
+          <div>
+            <p class="section-kicker">JANUS@DEADLOCK-VM</p>
+            <h2>Escalation Terminal</h2>
+          </div>
+          <button class="terminal-close" type="button" aria-label="Close terminal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="terminal-help">
+          Try <code>help</code>, <code>cron_discover</code>, <code>env_leak</code>, <code>sudo_abuse</code>, <code>root_shell</code>
+        </div>
+
+        <div class="ctf-terminal" aria-live="polite">
+          <div class="ctf-terminal-output" id="ctfTerminalOutput">
+            <p><span>system</span> DeadLock VM connected.</p>
+            <p><span>system</span> Type <code>help</code> to view available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">janus@deadlock:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type command">
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-level10-8"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery Level 2 - Packet Trace CTF room.">
+  <title>Level 2: Packet Trace | DeadLock Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-level2-8">
+</head>
+<body class="level-page" data-level="level2">
+  <!-- Level 2 page: Packet Trace overview, tasks, and terminal -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Level navigation">
+      <a class="brand" href="index.html" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <div class="nav-menu level-nav-menu">
+        <a href="index.html">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#terminalPanel">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="coin-pill">
+          <i data-lucide="flag"></i>
+          <span><strong id="levelSolvedCount">0</strong>/5 flags</span>
+        </div>
+        <button class="avatar-button" type="button">
+          <span class="avatar">L2</span>
+          <i data-lucide="shield"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="level-shell">
+    <section class="level-brief glass-panel">
+      <div class="level-brief-copy">
+        <p class="section-kicker">LEVEL 02 / PACKET TRACE</p>
+        <h1>Follow the Network Artifacts</h1>
+        <p>
+          Alice is tracing a suspicious session inside the breached network fabric. The escape token is hidden in packet captures and header artifacts from an intercepted stream.
+        </p>
+        <p>
+          Use packet inspection commands, decode traffic, and recover the hidden token before the analyst console locks down.
+        </p>
+        <div class="level-actions">
+          <button class="primary-cta terminal-open" type="button">
+            <i data-lucide="terminal-square"></i>
+            Open Terminal
+          </button>
+          <span class="live-indicator"><span></span>network tap active</span>
+        </div>
+      </div>
+
+      <div class="level-brief-card">
+        <span class="brief-icon"><i data-lucide="server"></i></span>
+        <strong>Objective</strong>
+        <p>Follow network artifacts, decode traffic, and recover a hidden token from the packet capture.</p>
+      </div>
+    </section>
+
+    <section class="level-workspace" id="tasks">
+      <div class="task-stack">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FLAG CHECKLIST</p>
+            <h2>Complete 5 Packet Tasks</h2>
+          </div>
+          <div class="completion-chip">Inspect capture files and decode hidden traffic</div>
+        </div>
+
+        <article class="task-card" data-flag="DM{packet_capture_ready}">
+          <div class="task-head">
+            <span class="task-number">01</span>
+            <div>
+              <h3>Find the Capture Files</h3>
+              <p>Locate the archived packet capture that contains Alice's missing token.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Try listing the capture directory: <code>ls /captures</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{tcpdump_session_seen}">
+          <div class="task-head">
+            <span class="task-number">02</span>
+            <div>
+              <h3>Inspect the Session</h3>
+              <p>Read the packet capture to identify the suspicious session flow.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Open the capture with: <code>tcpdump -r /captures/session.pcap</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{http_header_token}">
+          <div class="task-head">
+            <span class="task-number">03</span>
+            <div>
+              <h3>Extract the Hidden Token</h3>
+              <p>Search the capture for hidden token strings embedded in the traffic dump.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Use a string search: <code>strings /captures/session.pcap | grep token</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{hidden_payload_found}">
+          <div class="task-head">
+            <span class="task-number">04</span>
+            <div>
+              <h3>Trace the Authorization</h3>
+              <p>Find the suspicious authorization header inside the recorded traffic.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Search authorization artifacts with: <code>grep "Authorization" /captures/session.pcap</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{packet_trace_complete}">
+          <div class="task-head">
+            <span class="task-number">05</span>
+            <div>
+              <h3>Decode the Hidden Token</h3>
+              <p>The final escape token is disguised as a hex string in the packet metadata.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Decode the hex string: <code>decode 746f6b656e5f6e6574</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="level-terminal-panel" id="terminalPanel">
+        <div class="level-terminal-header">
+          <div>
+            <p class="section-kicker">ALICE@DEADLOCK-VM</p>
+            <h2>Command Terminal</h2>
+          </div>
+          <button class="terminal-close" type="button" aria-label="Close terminal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="terminal-help">
+          Try <code>help</code>, <code>ls /captures</code>, <code>tcpdump -r /captures/session.pcap</code>, <code>strings /captures/session.pcap | grep token</code>, <code>grep "Authorization" /captures/session.pcap</code>
+        </div>
+
+        <div class="ctf-terminal" aria-live="polite">
+          <div class="ctf-terminal-output" id="ctfTerminalOutput">
+            <p><span>system</span> DeadLock VM connected.</p>
+            <p><span>system</span> Type <code>help</code> to view available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">alice@deadlock:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type command">
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-level2-8"></script>
+</body>
+</html>

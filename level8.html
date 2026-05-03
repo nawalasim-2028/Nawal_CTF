@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery Level 8 - Firewall Choir CTF room.">
+  <title>Level 8: Firewall Choir | DeadLock Mystery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-level8-8">
+</head>
+<body class="level-page" data-level="level8">
+  <!-- Level 8: Firewall Choir - Hunter's detection evasion challenge -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Level navigation">
+      <a class="brand" href="index.html" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <div class="nav-menu level-nav-menu">
+        <a href="index.html">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#terminalPanel">Terminal</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="coin-pill">
+          <i data-lucide="flag"></i>
+          <span><strong id="levelSolvedCount">0</strong>/6 flags</span>
+        </div>
+        <button class="avatar-button" type="button">
+          <span class="avatar">L8</span>
+          <i data-lucide="shield"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="level-shell">
+    <section class="level-brief glass-panel">
+      <div class="level-brief-copy">
+        <p class="section-kicker">LEVEL 08 / FIREWALL CHOIR</p>
+        <h1>Hunter Evades Detection</h1>
+        <p>
+          Hunter, the detection evasion specialist, discovered timing flaws in the layered firewall rules. By exploiting queue saturation and response delays, Hunter can orchestrate a symphony of packets that slips past every detection rule to reach the protected core network.
+        </p>
+        <p>
+          Measure delays, saturate rules, and achieve undetected network access.
+        </p>
+        <div class="level-actions">
+          <button class="primary-cta terminal-open" type="button">
+            <i data-lucide="terminal-square"></i>
+            Open Terminal
+          </button>
+          <span class="live-indicator"><span></span>firewall sensors live</span>
+        </div>
+      </div>
+
+      <div class="level-brief-card">
+        <span class="brief-icon"><i data-lucide="shield-alert"></i></span>
+        <strong>Objective</strong>
+        <p>Exploit firewall timing vulnerabilities and detection rule flaws to achieve undetected network access.</p>
+      </div>
+    </section>
+
+    <section class="level-workspace" id="tasks">
+      <div class="task-stack">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FLAG CHECKLIST</p>
+            <h2>Complete 6 Evasion Tasks</h2>
+          </div>
+          <div class="completion-chip">Bypass detection rules</div>
+        </div>
+
+        <article class="task-card" data-flag="DM{firewall_echo}">
+          <div class="task-head">
+            <span class="task-number">01</span>
+            <div>
+              <h3>Hear the Echo</h3>
+              <p>Detect firewall responses to probe traffic.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Probe: <code>firewall_probe --echo-test</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{timing_delta}">
+          <div class="task-head">
+            <span class="task-number">02</span>
+            <div>
+              <h3>Measure the Delay</h3>
+              <p>Quantify timing differences in firewall responses.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Measure: <code>timing_attack --packets 1000</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{rule_saturate}">
+          <div class="task-head">
+            <span class="task-number">03</span>
+            <div>
+              <h3>Saturate the Rule</h3>
+              <p>Overwhelm detection rule processing with malformed packets.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Saturate: <code>rule_stress --malformed</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{queue_timed}">
+          <div class="task-head">
+            <span class="task-number">04</span>
+            <div>
+              <h3>Time the Queue</h3>
+              <p>Exploit packet queue timing windows.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Queue: <code>queue_timing --burst</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{firewall_choir_hot}">
+          <div class="task-head">
+            <span class="task-number">05</span>
+            <div>
+              <h3>Lead the Choir</h3>
+              <p>Orchestrate coordinated traffic to bypass all rules.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Orchestra: <code>orchestrate_attack --all-rules</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+
+        <article class="task-card" data-flag="DM{evasion_complete}">
+          <div class="task-head">
+            <span class="task-number">06</span>
+            <div>
+              <h3>Complete Evasion</h3>
+              <p>Achieve undetected network access.</p>
+            </div>
+            <button class="hint-toggle" type="button" aria-expanded="false">
+              <i data-lucide="lightbulb"></i>
+              Hint
+            </button>
+          </div>
+          <div class="hint-box">Achieve: <code>undetected_access --stealth</code></div>
+          <div class="flag-row">
+            <input type="text" placeholder="Enter flag here" autocomplete="off">
+            <button class="submit-flag" type="button">Submit</button>
+            <span class="flag-result"></span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="level-terminal-panel" id="terminalPanel">
+        <div class="level-terminal-header">
+          <div>
+            <p class="section-kicker">HUNTER@DEADLOCK-VM</p>
+            <h2>Evasion Terminal</h2>
+          </div>
+          <button class="terminal-close" type="button" aria-label="Close terminal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="terminal-help">
+          Try <code>help</code>, <code>firewall_probe</code>, <code>timing_attack</code>, <code>rule_stress</code>, <code>orchestrate_attack</code>
+        </div>
+
+        <div class="ctf-terminal" aria-live="polite">
+          <div class="ctf-terminal-output" id="ctfTerminalOutput">
+            <p><span>system</span> DeadLock VM connected.</p>
+            <p><span>system</span> Type <code>help</code> to view available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput">hunter@deadlock:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type command">
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-level8-8"></script>
+</body>
+</html>

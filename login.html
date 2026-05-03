@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery login portal.">
+  <title>DeadLock Mystery | Access Gate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-login-1">
+  <link rel="stylesheet" href="login.css?v=deadlock-login-1">
+</head>
+<body class="login-page">
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <main class="login-shell">
+    <section class="login-panel glass-panel">
+      <div class="login-header">
+        <div>
+          <p class="eyebrow">SYSTEM AUTHENTICATION</p>
+          <h1>DeadLock Mystery Gate</h1>
+          <p>Register your alias or sign in to unlock Level 1. Saved credentials are used later for certificate generation.</p>
+        </div>
+        <div class="login-badge">
+          <span>H4CK3R</span>
+        </div>
+      </div>
+
+      <div class="login-toggle" role="tablist" aria-label="Auth mode">
+        <button type="button" id="loginMode" class="toggle-btn is-active" aria-selected="true">Login</button>
+        <button type="button" id="registerMode" class="toggle-btn">Register</button>
+      </div>
+
+      <form id="authForm" class="auth-form" autocomplete="off">
+        <label for="authAlias">Hacker Alias</label>
+        <input id="authAlias" name="alias" type="text" autocomplete="username" placeholder="Enter your alias" required>
+
+        <label for="authPassword">Passphrase</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter a strong password" required>
+
+        <button type="submit" class="primary-cta auth-submit">Sign in</button>
+        <p class="auth-help">Your alias will be stored locally and used for certificate creation after Level 12.</p>
+        <div id="authResult" class="auth-result" aria-live="polite"></div>
+      </form>
+
+      <button type="button" class="ghost-button" id="continueBtn" hidden>Continue to Level 1</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    const storageKey = 'deadlockMysteryUser';
+    const user = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    const loginMode = document.getElementById('loginMode');
+    const registerMode = document.getElementById('registerMode');
+    const authForm = document.getElementById('authForm');
+    const aliasInput = document.getElementById('authAlias');
+    const passwordInput = document.getElementById('authPassword');
+    const authResult = document.getElementById('authResult');
+    const continueBtn = document.getElementById('continueBtn');
+    let mode = 'login';
+
+    function showMessage(message, error = false) {
+      authResult.textContent = message;
+      authResult.classList.toggle('error', error);
+      authResult.classList.toggle('success', !error);
+    }
+
+    function setMode(selected) {
+      mode = selected;
+      loginMode.classList.toggle('is-active', selected === 'login');
+      registerMode.classList.toggle('is-active', selected === 'register');
+      const submit = document.querySelector('.auth-submit');
+      if (submit) submit.textContent = selected === 'login' ? 'Sign in' : 'Register';
+    }
+
+    function redirectToLevel1() {
+      window.location.href = 'level1.html';
+    }
+
+    if (user) {
+      showMessage(`Welcome back, ${user.alias}. Use your passphrase or continue to Level 1.`);
+      continueBtn.hidden = false;
+      continueBtn.addEventListener('click', redirectToLevel1);
+    }
+
+    loginMode.addEventListener('click', () => setMode('login'));
+    registerMode.addEventListener('click', () => setMode('register'));
+
+    authForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const alias = aliasInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!alias || !password) {
+        showMessage('Alias and passphrase are required.', true);
+        return;
+      }
+
+      if (mode === 'register') {
+        if (user && user.alias !== alias) {
+          showMessage('A different alias already exists. Use the same alias or clear storage.', true);
+          return;
+        }
+        localStorage.setItem(storageKey, JSON.stringify({ alias, password }));
+        showMessage(`Alias ${alias} registered. Redirecting...`);
+        setTimeout(redirectToLevel1, 700);
+        return;
+      }
+
+      if (!user) {
+        showMessage('No saved credentials found. Please register first.', true);
+        return;
+      }
+
+      if (user.alias !== alias || user.password !== password) {
+        showMessage('Invalid alias or passphrase. Try again.', true);
+        return;
+      }
+
+      showMessage(`Welcome back, ${alias}. Redirecting...`);
+      setTimeout(redirectToLevel1, 700);
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+DeadLock Mystery - Master Flag Answers for All Levels (1-12)
+
+========== LEVEL 01: Recon Pulse ==========
+Scenario: Alice - junior security analyst locked in SOC room after breach drill
+Task 01 - Map the Vault
+DM{recon_map_found}
+
+Task 02 - Read Alice's Note
+DM{alice_entry_token}
+
+Task 03 - Scan the Local Service
+DM{open_port_8080}
+
+Task 04 - Trace the Beacon
+DM{shadow_beacon_seen}
+
+Task 05 - Decode the Exit Fragment
+DM{deadlock_recon_pulse}
+
+========== LEVEL 02: Packet Trace ==========
+Scenario: Blake - network forensics expert analyzing breach artifacts
+Task 01 - Find the Capture Files
+DM{packet_capture_ready}
+
+Task 02 - Inspect the Session
+DM{tcpdump_session_seen}
+
+Task 03 - Extract the Hidden Token
+DM{http_header_token}
+
+Task 04 - Trace the Authorization
+DM{hidden_payload_found}
+
+Task 05 - Decode the Hidden Token
+DM{packet_trace_complete}
+
+========== LEVEL 03: Hash Fracture ==========
+Scenario: Cipher - cryptography specialist cracking weak hashes
+Task 01 - Harvest the Hash Seed
+DM{hash_seed_exposed}
+
+Task 02 - Crack the Weak Salt
+DM{weak_salt_cracked}
+
+Task 03 - Recover the Fragment
+DM{credential_fragment}
+
+Task 04 - Bypass the Compare
+DM{broken_hash_compare}
+
+Task 05 - Break the Chain
+DM{hash_fracture_mastered}
+
+========== LEVEL 04: Whisper in the Code ==========
+Scenario: Delta - API security analyst uncovering injection flaws
+Task 01 - Find the API Path
+DM{api_path_leak}
+
+Task 02 - Spot the Input Flaw
+DM{input_sanitized}
+
+Task 03 - Build the Injection Payload
+DM{injection_payload}
+
+Task 04 - Pivot the Session
+DM{session_junction}
+
+Task 05 - Silent the Whisper
+DM{whisper_code_cleared}
+
+========== LEVEL 05: Proxy Mirage ==========
+Scenario: Echo - network routing specialist bypassing proxy chains
+Task 01 - Spoof the Route
+DM{proxy_route_spoof}
+
+Task 02 - Alter the Host Header
+DM{host_header_shift}
+
+Task 03 - Chain the Tunnel
+DM{tunnel_chained}
+
+Task 04 - Escape the Loop
+DM{routing_loop_broken}
+
+Task 05 - Mirror the Proxy
+DM{proxy_mirage_escaped}
+
+========== LEVEL 06: Kernel Ghost ==========
+Scenario: Falcon - system level privilege escalation expert
+Task 01 - Trace the Kernel
+DM{kernel_trace_computed}
+
+Task 02 - Escape the Sandbox
+DM{privilege_sandbox}
+
+Task 03 - Find the Module
+DM{module_loader_found}
+
+Task 04 - Reveal the Stack
+DM{core_stack_reveal}
+
+Task 05 - Own the Ghost
+DM{kernel_ghost_granted}
+
+Task 06 - Escalate Control
+DM{control_escalated}
+
+========== LEVEL 07: Cipher Bloom ==========
+Scenario: Ghost - cipher cryptanalysis specialist breaking custom encryption
+Task 01 - Find the Cipher Seed
+DM{cipher_seed_found}
+
+Task 02 - Break the Block Chain
+DM{chain_blocked}
+
+Task 03 - Bias the Frequency
+DM{frequency_bias}
+
+Task 04 - Reduce the Rounds
+DM{rounds_reduced}
+
+Task 05 - Bloom the Cipher
+DM{cipher_bloom_broken}
+
+Task 06 - Final Decryption
+DM{final_decrypt}
+
+========== LEVEL 08: Firewall Choir ==========
+Scenario: Hunter - detection evasion specialist exploiting timing flaws
+Task 01 - Hear the Echo
+DM{firewall_echo}
+
+Task 02 - Measure the Delay
+DM{timing_delta}
+
+Task 03 - Saturate the Rule
+DM{rule_saturate}
+
+Task 04 - Time the Queue
+DM{queue_timed}
+
+Task 05 - Lead the Choir
+DM{firewall_choir_hot}
+
+Task 06 - Evade Detection
+DM{evasion_complete}
+
+========== LEVEL 09: Zero Day Orbit ==========
+Scenario: Iris - binary reverse engineering and exploit development specialist
+Task 01 - Analyze the Binary
+DM{binary_digest}
+
+Task 02 - Track the Opcode
+DM{opcode_sense}
+
+Task 03 - Pivot Control Flow
+DM{control_flow_pivot}
+
+Task 04 - Write the Proof
+DM{proof_write}
+
+Task 05 - Reach Orbit
+DM{zero_day_orbit}
+
+Task 06 - Deploy Exploit
+DM{exploit_deployed}
+
+Task 07 - Achieve Code Execution
+DM{code_execution}
+
+========== LEVEL 10: Root Wake ==========
+Scenario: Janus - privilege escalation and lateral movement specialist
+Task 01 - Shadow the Cron
+DM{cron_shadow}
+
+Task 02 - Capture the Leak
+DM{env_leak}
+
+Task 03 - Chain the Escalation
+DM{sudo_chain}
+
+Task 04 - Cross the Root Path
+DM{root_path}
+
+Task 05 - Wake the Root
+DM{root_wake}
+
+Task 06 - Own the Host
+DM{host_owned}
+
+Task 07 - Persist Access
+DM{persistence_set}
+
+========== LEVEL 11: Black Ice ==========
+Scenario: Kodiak - advanced threat detection evasion and deception bypass specialist
+Task 01 - Detect the Decoy
+DM{decoy_layers}
+
+Task 02 - Follow the Trace
+DM{trace_mislead}
+
+Task 03 - Survive the Cold
+DM{black_ice_glimpse}
+
+Task 04 - Disarm the Deception
+DM{deception_removed}
+
+Task 05 - Own the Ice
+DM{black_ice_mastered}
+
+Task 06 - Navigate Traps
+DM{traps_navigated}
+
+Task 07 - Break Through
+DM{breakthrough_achieved}
+
+Task 08 - Master Evasion
+DM{evasion_mastered}
+
+========== LEVEL 12: The DeadLock Flag ==========
+Scenario: Lynx - elite penetration tester consolidating all techniques for final compromise
+Task 01 - Find the Final Phrase
+DM{final_phrase_found}
+
+Task 02 - Reset the Cipher
+DM{final_cipher_reset}
+
+Task 03 - Recover the Token
+DM{final_auth_token}
+
+Task 04 - Break the Lock
+DM{final_lock_broken}
+
+Task 05 - Claim the Flag
+DM{deadlock_flag_earned}
+
+Task 06 - Chain the Exploits
+DM{exploit_chain_complete}
+
+Task 07 - Full Compromise
+DM{full_compromise}
+
+Task 08 - The DeadLock Flag
+A3thonix2.0

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery - cybersecurity CTF training platform homepage.">
+  <title>DeadLock Mystery | CTF Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-levels-embed-9">
+</head>
+<body>
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="DeadLock Mystery home">
+        <span class="brand-mark"></span>
+        <span class="brand-wordmark">
+          <span>DeadLock</span>
+          <strong>Mystery</strong>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="primaryMenu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#learn">Learn</a>
+        <a href="#practice">Practice</a>
+        <a href="#compete">Compete</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+          <span class="alert-dot"></span>
+        </button>
+        <div class="coin-pill" aria-label="User points">
+          <i data-lucide="gem"></i>
+          <span>8,420</span>
+        </div>
+        <button class="avatar-button" type="button" aria-label="Open user menu">
+          <span class="avatar">DL</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">BLACKBOX CTF OPERATIONS</p>
+          <h1 class="glitch hacker-title" data-text="Enter the DeadLock Mystery">Enter the DeadLock Mystery</h1>
+          <p class="hero-subtitle">12 Levels. One Final Flag. Follow the breach path, decode every room, and prove your skill under pressure.</p>
+          <div class="hero-actions">
+            <a class="primary-cta" href="login.html">
+              <i data-lucide="terminal-square"></i>
+              Start Challenge
+            </a>
+            <a class="secondary-cta hidden certificate-link" id="certificateLink" href="certificate.html">
+              <i data-lucide="award"></i>
+              Claim Final Certificate
+            </a>
+            <span class="live-indicator">
+              <span></span>
+              328 hackers online
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hud-ring ring-one"></div>
+          <div class="hud-ring ring-two"></div>
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="terminal-lines">
+              <p>&gt; initializing deadlock-mystery...</p>
+              <p>&gt; vault nodes discovered: <strong>12</strong></p>
+              <p>&gt; current exploit path: <strong>level_04</strong></p>
+              <p class="typing-line">&gt; waiting for final flag<span>_</span></p>
+            </div>
+          </div>
+          <div class="node node-a"></div>
+          <div class="node node-b"></div>
+          <div class="node node-c"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell-layout" aria-label="DeadLock training dashboard">
+      <div class="main-column">
+        <article class="welcome-card glass-card">
+          <div class="card-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div>
+            <p class="section-kicker">SYSTEM ACCESS GRANTED</p>
+            <h2>Welcome Hacker</h2>
+            <p>Your journey begins now. Break the system ethically.</p>
+          </div>
+        </article>
+
+        <section class="levels-embed-card" aria-label="Embedded DeadLock levels">
+          <iframe class="levels-frame" src="levels.html" title="DeadLock Mystery levels"></iframe>
+        </section>
+
+        <section class="progression-section glass-panel" aria-labelledby="map-title">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">ACTIVE PATH</p>
+              <h2 id="map-title">DeadLock Learning Path</h2>
+            </div>
+            <div class="completion-chip">31% complete</div>
+          </div>
+
+          <div class="path-board" aria-label="TryHackMe inspired level path from 1 to 12">
+            <div class="path-tabs" aria-label="Path filters">
+              <span class="active"><i data-lucide="book-open"></i> Current</span>
+              <span><i data-lucide="clock-3"></i> Recent</span>
+              <span><i data-lucide="bookmark"></i> Saved</span>
+            </div>
+            <p class="path-binary binary-left">0111000001100100<br>0111001101</p>
+            <p class="path-binary binary-right">01010111<br>01100000<br>011011001</p>
+            <div class="module-label">
+              <span>Module 2</span>
+              <strong>Network Intrusion Path</strong>
+            </div>
+
+            <div class="path-canvas">
+              <svg class="path-lines" viewBox="0 0 1010 520" preserveAspectRatio="none" aria-hidden="true">
+                <path class="line-done" d="M95 374 C178 344 240 292 318 276 S420 246 525 196" />
+                <path class="line-live" d="M525 196 C606 188 675 172 748 154" />
+                <path class="line-locked" d="M525 196 C610 274 690 342 786 418" />
+                <path class="line-locked" d="M318 276 C394 382 506 426 665 430" />
+              </svg>
+
+              <a class="room-node node-recon complete" href="login.html" data-tip="Open Level 1: Recon Pulse">
+                <span class="node-platform"><i data-lucide="radar"></i></span>
+                <strong>Recon Pulse</strong>
+                <small>Level 01</small>
+              </a>
+              <button class="room-node node-packet complete" data-tip="Level 2: Packet Trace completed">
+                <span class="node-platform"><i data-lucide="server"></i></span>
+                <strong>Packet Trace</strong>
+                <small>Level 02</small>
+              </button>
+              <button class="room-node node-current current" data-tip="Current room: Whisper in the Code">
+                <span class="next-room">Next room</span>
+                <span class="node-platform"><i data-lucide="laptop"></i></span>
+                <strong>Whisper in the Code</strong>
+                <small>Level 04</small>
+              </button>
+              <button class="room-node node-hash complete" data-tip="Level 3: Hash Fracture completed">
+                <span class="node-platform"><i data-lucide="key-round"></i></span>
+                <strong>Hash Fracture</strong>
+                <small>Level 03</small>
+              </button>
+              <button class="room-node node-proxy locked" data-tip="Locked: Proxy Mirage">
+                <span class="node-platform"><i data-lucide="lock"></i></span>
+                <strong>Proxy Mirage</strong>
+                <small>Level 05</small>
+              </button>
+              <button class="room-node node-kernel locked" data-tip="Locked: Kernel Ghost">
+                <span class="node-platform"><i data-lucide="lock"></i></span>
+                <strong>Kernel Ghost</strong>
+                <small>Level 06</small>
+              </button>
+              <button class="room-node node-cipher locked" data-tip="Locked: Cipher Bloom">
+                <span class="node-platform"><i data-lucide="lock-keyhole"></i></span>
+                <strong>Cipher Bloom</strong>
+                <small>Level 07</small>
+              </button>
+              <button class="room-node node-firewall locked" data-tip="Locked: Firewall Choir">
+                <span class="node-platform"><i data-lucide="shield-alert"></i></span>
+                <strong>Firewall Choir</strong>
+                <small>Level 08</small>
+              </button>
+              <button class="room-node node-zero locked" data-tip="Locked: Zero Day Orbit">
+                <span class="node-platform"><i data-lucide="satellite"></i></span>
+                <strong>Zero Day Orbit</strong>
+                <small>Level 09</small>
+              </button>
+              <button class="room-node node-root locked" data-tip="Locked: Root Wake">
+                <span class="node-platform"><i data-lucide="terminal"></i></span>
+                <strong>Root Wake</strong>
+                <small>Level 10</small>
+              </button>
+              <button class="room-node node-ice locked" data-tip="Locked: Black Ice">
+                <span class="node-platform"><i data-lucide="snowflake"></i></span>
+                <strong>Black Ice</strong>
+                <small>Level 11</small>
+              </button>
+              <button class="room-node node-final locked" data-tip="Locked: The DeadLock Flag">
+                <span class="node-platform"><i data-lucide="flag"></i></span>
+                <strong>DeadLock Flag</strong>
+                <small>Level 12</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="levels-section" id="levels" aria-labelledby="levels-title">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">CHALLENGE ARCHIVE</p>
+              <h2 id="levels-title">Twelve Breach Simulations</h2>
+            </div>
+            <a class="ghost-link" href="#practice">View all labs</a>
+          </div>
+
+          <div class="levels-grid">
+            <a class="level-card unlocked" href="login.html">
+              <div class="level-card-top">
+                <span class="level-number">01</span>
+                <span class="badge easy">Easy</span>
+              </div>
+              <h3>Recon Pulse</h3>
+              <p>Map exposed services, inspect headers, and find the first access vector.</p>
+              <span class="status unlocked-status">Unlocked</span>
+            </a>
+            <article class="level-card unlocked">
+              <div class="level-card-top">
+                <span class="level-number">02</span>
+                <span class="badge easy">Easy</span>
+              </div>
+              <h3>Packet Trace</h3>
+              <p>Follow network artifacts, decode traffic, and recover a hidden token.</p>
+              <span class="status unlocked-status">Unlocked</span>
+            </article>
+            <article class="level-card unlocked">
+              <div class="level-card-top">
+                <span class="level-number">03</span>
+                <span class="badge medium">Medium</span>
+              </div>
+              <h3>Hash Fracture</h3>
+              <p>Analyze leaked credentials and crack a weak operational secret.</p>
+              <span class="status unlocked-status">Unlocked</span>
+            </article>
+            <article class="level-card current">
+              <div class="level-card-top">
+                <span class="level-number">04</span>
+                <span class="badge medium">Medium</span>
+              </div>
+              <h3>Whisper in the Code</h3>
+              <p>Review a brittle API path, spot the injection surface, and pivot carefully.</p>
+              <span class="status current-status">In progress</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">05</span>
+                <span class="badge medium">Medium</span>
+              </div>
+              <h3>Proxy Mirage</h3>
+              <p>Bypass routing assumptions through chained proxy behavior.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">06</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Kernel Ghost</h3>
+              <p>Escalate from service access to controlled host-level visibility.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">07</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Cipher Bloom</h3>
+              <p>Break a custom cipher chain without brute forcing the final keyspace.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">08</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Firewall Choir</h3>
+              <p>Find a timing flaw inside layered detection and response rules.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">09</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Zero Day Orbit</h3>
+              <p>Reverse a suspicious binary and build a controlled exploit proof.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">10</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Root Wake</h3>
+              <p>Combine privilege clues across logs, cron paths, and environment leaks.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">11</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>Black Ice</h3>
+              <p>Survive deception layers and distinguish traps from real attack paths.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+            <article class="level-card locked">
+              <div class="level-card-top">
+                <span class="level-number">12</span>
+                <span class="badge hard">Hard</span>
+              </div>
+              <h3>The DeadLock Flag</h3>
+              <p>Chain every learned technique to compromise the final vault ethically.</p>
+              <span class="status locked-status">Locked</span>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <button class="intel-drawer-toggle" type="button" aria-expanded="false" aria-controls="intelDrawer">
+        <i data-lucide="panel-right-open"></i>
+        Intel Panel
+      </button>
+
+      <aside class="sidebar intel-drawer" id="intelDrawer" aria-label="Mission sidebar">
+        <div class="drawer-header">
+          <div>
+            <p class="section-kicker">LIVE INTEL</p>
+            <h2>Mission Panel</h2>
+          </div>
+          <button class="drawer-close" type="button" aria-label="Close intel panel">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <section class="sidebar-card weekly-card collapsible-card">
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="weeklyPanel">
+            <span class="section-kicker">WEEKLY MISSION</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="collapsible-content" id="weeklyPanel">
+            <h2>Trace the Insider Beacon</h2>
+            <p>Identify the exfiltration route hidden in staged telemetry logs.</p>
+            <div class="mini-progress" aria-label="Weekly mission progress">
+              <span style="width: 68%"></span>
+            </div>
+            <div class="card-meta">
+              <span>68%</span>
+              <span>2d left</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="sidebar-card stats-card collapsible-card">
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="statsPanel">
+            <span class="section-kicker">OPERATOR STATS</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="collapsible-content" id="statsPanel">
+            <div class="stat-grid">
+              <div class="stat-row">
+                <span>Current Stage</span>
+                <strong id="currentStage">Level 04</strong>
+              </div>
+              <div class="stat-row">
+                <span>Objective</span>
+                <strong id="currentObjective">Whisper in the Code</strong>
+              </div>
+              <div class="stat-row">
+                <span>Intel Score</span>
+                <strong id="intelScore">8,420</strong>
+              </div>
+              <div class="stat-row">
+                <span>Threat Level</span>
+                <strong id="intelThreat">Critical</strong>
+              </div>
+              <div class="stat-row">
+                <span>Next Unlock</span>
+                <strong id="nextUnlock">Proxy Mirage</strong>
+              </div>
+              <div class="stat-row">
+                <span>Estimate</span>
+                <strong id="estimateTime">1h 42m</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sidebar-card suggestions collapsible-card">
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="suggestedPanel">
+            <span class="section-kicker">SUGGESTED</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="collapsible-content" id="suggestedPanel">
+            <a href="#">
+              <span>JWT Shadow</span>
+              <small>Web Exploit - 450 pts</small>
+            </a>
+            <a href="#">
+              <span>Memory Needle</span>
+              <small>Reverse - 620 pts</small>
+            </a>
+            <a href="#">
+              <span>Cloud Drift</span>
+              <small>Forensics - 510 pts</small>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <p>© DeadLock Mystery CTF</p>
+    <div class="socials" aria-label="Social links">
+      <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+      <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+      <a href="#" aria-label="Discord"><i data-lucide="message-circle"></i></a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-levels-embed-9"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeadLock Mystery hacker certificate page.">
+  <title>DeadLock Mystery | Hacker Certificate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=deadlock-certificate-1">
+</head>
+<body class="certificate-page">
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <main class="certificate-shell">
+    <section class="certificate-panel glass-panel">
+      <div class="certificate-header">
+        <span class="eyebrow"><i data-lucide="award"></i> Final Clearance</span>
+        <h1>Hacker Certificate</h1>
+        <p>Once all 12 levels are complete, your registered alias becomes the key to this final digital certificate. Claim your hacker identity and download the proof of mastery.</p>
+      </div>
+
+      <div class="certificate-grid">
+        <div class="certificate-hero">
+          <div class="certificate-cube-shell" aria-hidden="true">
+            <div class="certificate-cube">
+              <div class="cube-face front">DL</div>
+              <div class="cube-face back">H4X</div>
+              <div class="cube-face right">01</div>
+              <div class="cube-face left">12</div>
+              <div class="cube-face top">CERT</div>
+              <div class="cube-face bottom">NODE</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="certificate-note">This certificate is rendered with your alias from stored login credentials and unlocked only after full completion of the DeadLock Mystery curriculum.</p>
+            <div class="certificate-details">
+              <div>
+                <span>Hacker Alias</span>
+                <strong id="certificateAlias">REDACTED</strong>
+              </div>
+              <div>
+                <span>Achievement</span>
+                <strong>DeadLock Mystery Full Clearance</strong>
+              </div>
+              <div>
+                <span>Date Issued</span>
+                <strong id="certificateDate">—</strong>
+              </div>
+            </div>
+            <div class="certificate-actions">
+              <button type="button" id="downloadCertificate">Download Certificate</button>
+              <a href="index.html">Return to Dashboard</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="certificate-preview">
+          <div class="certificate-artboard">
+            <div class="certificate-card" id="certificateCard">
+              <div class="certificate-stamp">AUTHORIZED</div>
+              <h2>DEADLOCK MYSTERY</h2>
+              <p>Presented to:</p>
+              <p id="cardAlias"><strong>UNKNOWN</strong></p>
+              <p>For successfully clearing all 12 breach simulations and proving elite hacker skill.</p>
+              <p><strong>Alias network verified.</strong></p>
+            </div>
+          </div>
+
+          <div class="certificate-status" id="certificateStatus">
+            <h3>Reward Summary</h3>
+            <p>Your completion data is checked against local progress and alias storage. If the certificate is locked, finish every level with the same alias used at login.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="certificateLocked" hidden>
+        <strong>Certificate Locked</strong>
+        <p>Complete all 12 levels and sign in with your registered alias to activate the final hacker certificate. Return to the dashboard and keep pushing through the DeadLock path.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js?v=deadlock-certificate-1"></script>
+</body>
+</html>
