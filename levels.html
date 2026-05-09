@@ -230,6 +230,90 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script>
     if (window.lucide) window.lucide.createIcons();
+
+    (function () {
+      function getProgress() {
+        try {
+          return JSON.parse(localStorage.getItem("deadlockMysteryProgress")) || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function parseLevelNumber(node) {
+        if (!node) return null;
+        const match = node.textContent.match(/(\d+)/);
+        return match ? Number(match[1]) : null;
+      }
+
+      const progress = getProgress();
+      const completedLevels = progress.completedLevels || {};
+      const currentLevel = progress.currentLevel || 1;
+      const completedCount = Object.keys(completedLevels).length;
+      const completionChip = document.querySelector(".completion-chip");
+      if (completionChip) {
+        completionChip.textContent = `${Math.min(100, Math.round((completedCount / 12) * 100))}% complete`;
+      }
+
+      document.querySelectorAll(".levels-grid .level-card").forEach((card) => {
+        const levelNum = parseLevelNumber(card.querySelector(".level-number"));
+        if (!levelNum) return;
+
+        const isComplete = Boolean(completedLevels[levelNum]);
+        const isCurrent = levelNum === currentLevel;
+        const isUnlocked = levelNum <= currentLevel;
+        const statusElem = card.querySelector(".status");
+
+        card.classList.toggle("complete", isComplete);
+        card.classList.toggle("current", isCurrent && !isComplete);
+        card.classList.toggle("unlocked", isUnlocked && !isCurrent && !isComplete);
+        card.classList.toggle("locked", !isUnlocked && !isComplete && !isCurrent);
+
+        if (statusElem) {
+          if (isComplete) {
+            statusElem.textContent = "Completed";
+          } else if (isCurrent) {
+            statusElem.textContent = "In progress";
+          } else if (isUnlocked) {
+            statusElem.textContent = "Unlocked";
+          } else {
+            statusElem.textContent = "Locked";
+          }
+        }
+
+        if (isUnlocked && !isComplete && card.tagName === "ARTICLE") {
+          const wrapper = document.createElement("a");
+          wrapper.className = card.className;
+          wrapper.href = `level${String(levelNum).padStart(2, "0")}.html`;
+          wrapper.target = "_parent";
+          wrapper.innerHTML = card.innerHTML;
+          card.replaceWith(wrapper);
+        }
+      });
+
+      document.querySelectorAll(".path-board .room-node").forEach((node) => {
+        const levelNum = parseLevelNumber(node.querySelector("small"));
+        if (!levelNum) return;
+
+        const isComplete = Boolean(completedLevels[levelNum]);
+        const isCurrent = levelNum === currentLevel;
+        const isUnlocked = levelNum <= currentLevel;
+
+        node.classList.toggle("complete", isComplete);
+        node.classList.toggle("current", isCurrent && !isComplete);
+        node.classList.toggle("unlocked", isUnlocked && !isCurrent && !isComplete);
+        node.classList.toggle("locked", !isUnlocked && !isComplete && !isCurrent);
+
+        if (isUnlocked && !isComplete && node.tagName === "BUTTON") {
+          const wrapper = document.createElement("a");
+          wrapper.className = node.className;
+          wrapper.href = `level${String(levelNum).padStart(2, "0")}.html`;
+          wrapper.target = "_parent";
+          wrapper.innerHTML = node.innerHTML;
+          node.replaceWith(wrapper);
+        }
+      });
+    })();
   </script>
 </body>
 </html>

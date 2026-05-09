@@ -97,45 +97,38 @@ function updateCertificateLink() {
 function renderCertificatePage() {
   if (!window.location.pathname.endsWith("certificate.html")) return;
   const auth = getStoredAuth();
-  const alias = auth?.alias?.trim() || "UNKNOWN H4X0R";
+  const alias = auth?.alias?.trim() || "UNKNOWN PARTICIPANT";
   const progress = ensureProgress();
   const complete = allLevelsCompleted(progress);
   const lockedPanel = document.getElementById("certificateLocked");
-  const certificateCard = document.getElementById("certificateCard");
-  const aliasTarget = document.getElementById("certificateAlias");
-  const cardAlias = document.getElementById("cardAlias");
+  const certificateFrame = document.querySelector(".certificate-frame");
   const certificateName = document.getElementById("certificateName");
-  const certificateOwner = document.getElementById("certificateOwner");
   const certificateDate = document.getElementById("certificateDate");
   const downloadBtn = document.getElementById("downloadCertificate");
-  const certificateStatus = document.getElementById("certificateStatus");
 
   if (!complete || !auth?.alias) {
     if (lockedPanel) lockedPanel.hidden = false;
-    if (certificateCard) certificateCard.hidden = true;
+    if (certificateFrame) certificateFrame.classList.add("is-locked");
+    if (certificateName) certificateName.textContent = alias;
+    if (certificateDate) certificateDate.textContent = "—";
     if (downloadBtn) downloadBtn.disabled = true;
-    if (certificateStatus) certificateStatus.textContent = "Complete all 12 levels to unlock this certificate.";
     return;
   }
 
   if (lockedPanel) lockedPanel.hidden = true;
-  if (certificateCard) certificateCard.hidden = false;
-  if (aliasTarget) aliasTarget.textContent = alias;
-  if (cardAlias) cardAlias.textContent = `Alias: ${alias}`;
+  if (certificateFrame) certificateFrame.classList.remove("is-locked");
   if (certificateName) certificateName.textContent = alias;
-  if (certificateOwner) certificateOwner.textContent = alias;
   if (certificateDate) certificateDate.textContent = new Date().toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
     day: "numeric"
   });
-  if (certificateStatus) certificateStatus.textContent = "Your signature is engraved in the DeadLock ledger.";
 
   if (downloadBtn) {
     downloadBtn.disabled = false;
-    downloadBtn.onclick = () => {
+    downloadBtn.onclick = async () => {
       const downloadName = alias.replace(/[^A-Za-z0-9_-]/g, "_");
-      const url = generateCertificatePNG(alias, certificateDate?.textContent || "");
+      const url = await generateCertificatePNG(alias, certificateDate?.textContent || "");
       const link = document.createElement("a");
       link.href = url;
       link.download = `DeadLock-${downloadName}-Certificate.png`;
@@ -146,7 +139,16 @@ function renderCertificatePage() {
   }
 }
 
-function generateCertificatePNG(alias, issueDate) {
+function loadCertificateImage(src) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.src = src;
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+  });
+}
+
+async function generateCertificatePNG(alias, issueDate) {
   const width = 1400;
   const height = 1000;
   const canvas = document.createElement("canvas");
@@ -155,74 +157,185 @@ function generateCertificatePNG(alias, issueDate) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, "#0b111a");
-  bg.addColorStop(0.15, "#08111b");
-  bg.addColorStop(0.4, "#001a19");
-  bg.addColorStop(1, "#03080c");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
+  const [logoImage, signatureImage, sealImage] = await Promise.all([
+    loadCertificateImage("Assets/logo_AIEYS.png"),
+    loadCertificateImage("Assets/Signature.png"),
+    loadCertificateImage("Assets/AIEYS_badge.png")
+  ]);
 
-  ctx.strokeStyle = "rgba(0,255,136,0.35)";
-  ctx.lineWidth = 16;
-  ctx.strokeRect(36, 36, width - 72, height - 72);
-
-  const glow = ctx.createRadialGradient(width * 0.8, height * 0.18, 0, width * 0.8, height * 0.18, 260);
-  glow.addColorStop(0, "rgba(0,255,136,0.45)");
-  glow.addColorStop(1, "rgba(0,255,136,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, width, height);
-
-  ctx.fillStyle = "rgba(255,255,255,0.06)";
-  for (let i = 0; i < 28; i += 1) {
-    ctx.fillRect(80 + i * 42, 180, 18, 880);
+  function drawWrappedText(text, x, startY, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    let y = startY;
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line + words[i] + " ";
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && i > 0) {
+        ctx.fillText(line.trim(), x, y);
+        line = words[i] + " ";
+        y += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, y);
+    return y + lineHeight;
   }
 
-  ctx.fillStyle = "#00ff88";
-  ctx.font = "bold 64px Inter";
-  ctx.fillText("DEADLOCK MYSTERY", 100, 160);
+  // Background and border
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+  ctx.strokeRect(20, 20, width - 40, height - 40);
 
-  ctx.fillStyle = "#f4fff7";
-  ctx.font = "700 44px Inter";
-  ctx.fillText("Certificate of Full Clearance", 100, 240);
+  // Top-left logo block using actual asset when available
+  const margin = 70;
+  const logoX = margin;
+  const logoY = 60;
+  const logoTargetSize = 120;
+  ctx.fillStyle = "#06998f";
+  ctx.fillRect(logoX, logoY, logoTargetSize, logoTargetSize);
 
-  ctx.fillStyle = "rgba(0,255,136,0.28)";
-  ctx.fillRect(100, 280, width - 220, 3);
+  if (logoImage) {
+    const logoAspect = logoImage.width / logoImage.height;
+    const logoWidth = logoTargetSize;
+    const logoHeight = logoTargetSize / logoAspect;
+    ctx.drawImage(logoImage, logoX, logoY, logoWidth, logoTargetSize);
+  } else {
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 48px Inter, sans-serif";
+    ctx.fillText("AI", logoX + 25, logoY + 73);
+    ctx.font = "bold 20px Inter, sans-serif";
+    ctx.fillText("EYS", logoX + 78, logoY + 106);
+  }
 
-  ctx.fillStyle = "#f4fff7";
-  ctx.font = "600 42px Inter";
-  ctx.fillText(`Alias: ${alias}`, 100, 360);
+  // Title and date layout
+  const dateBlockWidth = 240;
+  const dateBlockX = width - margin - dateBlockWidth;
+  const headerCenterLeft = logoX + logoTargetSize + 30;
+  const headerCenterRight = dateBlockX - 30;
+  const headerCenterWidth = headerCenterRight - headerCenterLeft;
 
-  ctx.font = "500 34px Inter";
-  ctx.fillStyle = "rgba(244,255,247,0.9)";
-  ctx.fillText("Status: Hacker Certification Unlocked", 100, 430);
+  ctx.fillStyle = "#737373";
+  ctx.font = "600 20px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("AI-EXPLAIN YOU SCIENCE", headerCenterLeft + headerCenterWidth / 2, logoY + 30);
 
-  ctx.font = "500 32px Inter";
-  ctx.fillStyle = "rgba(0,255,136,0.8)";
-  ctx.fillText(`Score: ${ensureProgress().points} points`, 100, 500);
-  ctx.fillText(`Issued: ${issueDate}`, 100, 550);
+  const titleText = "CERTIFICATE OF PARTICIPATION";
+  ctx.fillStyle = "#111111";
+  ctx.font = "800 60px Inter, sans-serif";
+  let titleWidth = ctx.measureText(titleText).width;
+  if (titleWidth > headerCenterWidth) {
+    ctx.font = "800 52px Inter, sans-serif";
+    titleWidth = ctx.measureText(titleText).width;
+  }
+  ctx.fillText(titleText, headerCenterLeft + headerCenterWidth / 2, logoY + 94);
 
-  ctx.fillStyle = "rgba(0,255,136,0.12)";
-  ctx.fillRect(100, 610, width - 220, 1);
+  // Date block
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#737373";
+  ctx.font = "600 18px Inter, sans-serif";
+  ctx.fillText("DATE:", dateBlockX + dateBlockWidth, logoY + 30);
 
-  ctx.font = "700 136px Inter";
-  ctx.fillStyle = "rgba(0,255,136,0.12)";
-  ctx.fillText("H4X", 860, 760);
+  ctx.fillStyle = "#111111";
+  ctx.font = "700 24px Inter, sans-serif";
+  ctx.fillText(issueDate, dateBlockX + dateBlockWidth, logoY + 62);
+  ctx.textAlign = "start";
 
-  ctx.fillStyle = "#00ff88";
-  ctx.font = "700 48px Inter";
-  ctx.fillText("FINAL NODE", 100, 760);
+  // Body
+  ctx.fillStyle = "#666666";
+  ctx.font = "600 18px Inter, sans-serif";
+  ctx.fillText("Proudly presented to", 70, 310);
 
-  ctx.strokeStyle = "rgba(0,255,136,0.45)";
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.moveTo(100, 820);
-  ctx.lineTo(width - 100, 820);
-  ctx.stroke();
+  ctx.fillStyle = "#0d0d0d";
+  ctx.font = "800 72px Inter, sans-serif";
+  ctx.fillText(alias, 70, 390);
 
-  ctx.font = "600 28px Inter";
-  ctx.fillStyle = "#aaffc9";
-  ctx.fillText("Certificate generated from alias and verified completion of all 12 levels.", 100, 880);
+  ctx.fillStyle = "#333333";
+  ctx.font = "500 24px Inter, sans-serif";
+  ctx.fillText("for successfully completing the", 70, 460);
+
+  ctx.fillStyle = "#111111";
+  ctx.font = "800 42px Inter, sans-serif";
+  ctx.fillText("DeadLock Mystery Cybersecurity CTF Challenge", 70, 515);
+
+  ctx.fillStyle = "#424242";
+  ctx.font = "400 20px Inter, sans-serif";
+  const certificateDescription = "This certificate recognizes outstanding performance, problem-solving skills, and dedication demonstrated throughout the DeadLock Mystery Capture The Flag challenge. The participant successfully solved cybersecurity missions involving web exploitation, cryptography, reconnaissance, digital forensics, and real-world hacking concepts while showcasing exceptional analytical and technical abilities.";
+  drawWrappedText(certificateDescription, 70, 560, 1040, 28);
+
+  // Bottom panel: signature
+  const signatureTop = 760;
+  if (signatureImage) {
+    const targetWidth = 280;
+    const imageAspect = signatureImage.width / signatureImage.height;
+    const targetHeight = targetWidth / imageAspect;
+    ctx.drawImage(signatureImage, 70, signatureTop - targetHeight + 24, targetWidth, targetHeight);
+  }
+
+  ctx.fillStyle = "#111111";
+  ctx.font = "700 22px Inter, sans-serif";
+  ctx.fillText("Dr. Inam Ullah Khan", 70, signatureTop + 80);
+
+  ctx.fillStyle = "#666666";
+  ctx.font = "400 16px Inter, sans-serif";
+  ctx.fillText("Founder AI-Explain You Science (AIEYS)", 70, signatureTop + 106);
+
+  // Seal badge
+  if (sealImage) {
+    const sealX = 560;
+    const sealY = signatureTop + 18;
+    const sealW = 180;
+    const sealH = 180;
+    ctx.drawImage(sealImage, sealX, sealY - 60, sealW, sealH);
+  } else {
+    const sealX = 560;
+    const sealY = signatureTop + 10;
+    const sealRadius = 80;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(sealX, sealY, sealRadius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#0b9b87";
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    ctx.fillStyle = "#0b9b87";
+    ctx.font = "700 18px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("AIEYS", sealX, sealY - 10);
+    ctx.font = "500 14px Inter, sans-serif";
+    ctx.fillText("Verified", sealX, sealY + 18);
+    ctx.textAlign = "start";
+  }
+
+  // DeadLock Mystery badge
+  const badgeX = 860;
+  const badgeY = 700;
+  const badgeWidth = 300;
+  const badgeHeight = 140;
+  const badgeGradient = ctx.createLinearGradient(badgeX, badgeY, badgeX + badgeWidth, badgeY + badgeHeight);
+  badgeGradient.addColorStop(0, "#051116");
+  badgeGradient.addColorStop(0.5, "#0b1f24");
+  badgeGradient.addColorStop(1, "#051116");
+  ctx.fillStyle = badgeGradient;
+  ctx.fillRect(badgeX, badgeY, badgeWidth, badgeHeight);
+
+  ctx.strokeStyle = "#0b9b87";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(badgeX, badgeY, badgeWidth, badgeHeight);
+
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.font = "900 100px Inter, sans-serif";
+  ctx.fillText("DL", badgeX + badgeWidth / 2 - 24, badgeY + badgeHeight / 2 + 15);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 34px Inter, sans-serif";
+  ctx.fillText("DEADLOCK", badgeX + 30, badgeY + 62);
+  ctx.fillStyle = "#92fbd9";
+  ctx.font = "600 20px Inter, sans-serif";
+  ctx.fillText("MYSTERY", badgeX + 40, badgeY + 100);
 
   return canvas.toDataURL("image/png");
 }
@@ -418,6 +531,120 @@ function refreshIntelPanel() {
     const minutes = Math.max(10, 48 - progress.currentLevel * 2);
     estimateTime.textContent = `${hours}h ${minutes}m`;
   }
+}
+
+function isHomePage() {
+  const path = window.location.pathname.toLowerCase();
+  return path.endsWith("index.html") || path.endsWith("/") || path === "" || !path.includes(".html");
+}
+
+function parseLevelNumberFromText(text) {
+  const match = String(text).match(/(\d+)/);
+  return match ? Number(match[1]) : null;
+}
+
+function updateHomeCompletionChip(progress) {
+  const chip = document.querySelector(".completion-chip");
+  if (!chip) return;
+  const completed = Object.keys(progress.completedLevels || {}).length;
+  const percent = Math.min(100, Math.round((completed / 12) * 100));
+  chip.textContent = `${percent}% complete`;
+}
+
+function updateHomeHeroPath(progress) {
+  const pathLabel = document.getElementById("currentExploitPath");
+  if (!pathLabel) return;
+  const level = String(progress.currentLevel).padStart(2, "0");
+  pathLabel.textContent = `level_${level}`;
+}
+
+function updateHomeHeroTerminal(progress) {
+  const currentPath = document.getElementById("heroCurrentPath");
+  const statusLine = document.getElementById("heroStatusLine");
+  if (currentPath) {
+    const level = String(progress.currentLevel).padStart(2, "0");
+    currentPath.textContent = `level_${level}`;
+  }
+  if (statusLine) {
+    const level = String(progress.currentLevel).padStart(2, "0");
+    statusLine.textContent = `waiting for level_${level}_flag`;
+  }
+}
+
+function updateHomeLevelCards(progress) {
+  document.querySelectorAll(".levels-grid .level-card").forEach((card) => {
+    const numberLabel = card.querySelector(".level-number");
+    const statusElem = card.querySelector(".status");
+    if (!numberLabel || !statusElem) return;
+    const levelNum = parseLevelNumberFromText(numberLabel.textContent);
+    if (!levelNum) return;
+
+    const isComplete = Boolean(progress.completedLevels?.[levelNum]);
+    const isCurrent = levelNum === progress.currentLevel;
+    const isUnlocked = levelNum <= progress.currentLevel;
+
+    card.classList.toggle("complete", isComplete);
+    card.classList.toggle("current", isCurrent && !isComplete);
+    card.classList.toggle("unlocked", isUnlocked && !isCurrent && !isComplete);
+    card.classList.toggle("locked", !isUnlocked && !isComplete);
+
+    if (isComplete) {
+      statusElem.textContent = "Completed";
+    } else if (isCurrent) {
+      statusElem.textContent = "In progress";
+    } else if (isUnlocked) {
+      statusElem.textContent = "Unlocked";
+    } else {
+      statusElem.textContent = "Locked";
+    }
+
+    if (isUnlocked && card.tagName !== "A") {
+      const wrapper = document.createElement("a");
+      wrapper.className = card.className;
+      wrapper.href = `level${String(levelNum).padStart(2, "0")}.html`;
+      wrapper.target = "_parent";
+      wrapper.innerHTML = card.innerHTML;
+      card.replaceWith(wrapper);
+    }
+  });
+}
+
+function updateHomePathNodes(progress) {
+  document.querySelectorAll(".path-board .room-node").forEach((node) => {
+    const levelLabel = node.querySelector("small");
+    if (!levelLabel) return;
+    const levelNum = parseLevelNumberFromText(levelLabel.textContent);
+    if (!levelNum) return;
+
+    const isComplete = Boolean(progress.completedLevels?.[levelNum]);
+    const isCurrent = levelNum === progress.currentLevel;
+    const isUnlocked = levelNum <= progress.currentLevel;
+
+    node.classList.toggle("complete", isComplete);
+    node.classList.toggle("current", isCurrent && !isComplete);
+    node.classList.toggle("locked", !isUnlocked && !isComplete && !isCurrent);
+    node.classList.toggle("unlocked", isUnlocked && !isCurrent && !isComplete);
+
+    if (isUnlocked && node.tagName !== "A") {
+      const wrapper = document.createElement("a");
+      wrapper.className = node.className;
+      wrapper.href = `level${String(levelNum).padStart(2, "0")}.html`;
+      wrapper.target = "_parent";
+      wrapper.innerHTML = node.innerHTML;
+      node.replaceWith(wrapper);
+    }
+  });
+}
+
+function renderHomeDashboard() {
+  if (!isHomePage()) return;
+  const progress = ensureProgress();
+  updateHomeCompletionChip(progress);
+  updateHomeHeroPath(progress);
+  updateHomeHeroTerminal(progress);
+  updateHomeLevelCards(progress);
+  updateHomePathNodes(progress);
+  updateCertificateLink();
 }
 
 function markFlagSolved(flag) {
@@ -663,6 +890,7 @@ if (window.lucide) {
 requireAuthentication();
 markLoginContinue();
 initializeProgress();
+renderHomeDashboard();
 hydrateLevelTasks();
 addNextLevelButton();
 updateCertificateLink();

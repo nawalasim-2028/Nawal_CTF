@@ -1,0 +1,96 @@
+LEVEL 01: RECON PULSE
+ls /vault
+cat /vault/welcome.txt
+scan localhost
+grep beacon /logs/auth.log
+decode ZGVhZGxvY2tfcmVjb25fcHVsc2U=
+
+LEVEL 02: PACKET TRACE
+ls /captures
+tcpdump -r /captures/session.pcap
+strings /captures/session.pcap | grep token
+grep "Authorization" /captures/session.pcap
+decode 746f6b656e5f6e6574
+
+LEVEL 03: HASH FRACTURE
+cat /etc/hash.conf
+hashcat /var/db/weak_hash
+grep -i credential /var/log/breach.log
+time verify_hash 0
+decrypt_master $(cat /tmp/master_hash)
+
+LEVEL 04: WHISPER IN THE CODE
+curl -s http://localhost:8000/api/endpoints
+curl -X POST http://localhost:8000/api/process?user=test
+curl -X POST http://localhost:8000/api/process?user=admin' OR '1'='1
+create_session admin --token
+exploit --api-session --unlock
+
+LEVEL 05: PROXY MIRAGE
+route_spoof 192.168.1.1
+curl -H "Host: internal.local" http://proxy:8080
+create_tunnel proxy1 proxy2 proxy3
+break_loop --max-hops 10
+bypass_proxy --direct-backend
+
+LEVEL 06: KERNEL GHOST
+ftrace_enable /kernel/vulnerable
+container_break /cgroup
+insmod_find /sys/kernel
+heap_spray --kaslr-defeat
+insmod malicious.ko
+root_shell --init
+
+LEVEL 07: CIPHER BLOOM
+cipher_analyze /var/lib/cipher.seed
+cbc_attack --padding-oracle
+freq_analysis --language english
+differential_attack --rounds 4
+final_attack --all-methods
+decrypt_master --recovered-key
+
+LEVEL 08: FIREWALL CHOIR
+firewall_probe --echo-test
+timing_attack --packets 1000
+rule_stress --malformed
+queue_timing --burst
+orchestrate_attack --all-rules
+undetected_access --stealth
+
+LEVEL 09: ZERO DAY ORBIT
+binary_analysis /usr/bin/vulnerable
+opcode_trace --vulnerable-path
+control_hijack --rop-chain
+write_payload --touch /tmp/pwned
+execute_payload /usr/bin/vulnerable
+reliable_exploit --all-protections
+execute_command id
+
+LEVEL 10: ROOT WAKE
+cron_discover /var/spool/cron
+env_leak --root-process
+sudo_abuse --no-password
+root_traverse /root
+root_service --enable
+root_shell --persistent
+backdoor_install --hidden
+
+LEVEL 11: BLACK ICE
+honeypot_detect --scan
+trace_path --real-only
+avoid_alarm --silent
+canary_disable --all
+ice_control --full
+trap_bypass --psychological
+barrier_break --force
+evasion_complete --final
+
+LEVEL 12: THE DEADLOCK FLAG
+phrase_locate --final
+cipher_final --reset
+token_extract --activate
+lock_bypass --final
+flag_claim --victory
+exploit_chain --all
+system_control --full
+victory_claim --ultimate
